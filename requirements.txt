@@ -1,0 +1,7 @@
+# Inference-only dependencies for PhenoMap (phenomap/).
+torch>=2.0
+torchvision
+open_clip_torch
+huggingface_hub>=0.24
+safetensors
+Pillow

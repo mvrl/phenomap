@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "PhenoMap: Phenological Neural Fields for Ecological Mapping"
+authors:
+  - family-names: Cher
+    given-names: Dan
+  - family-names: Wei
+    given-names: Brian
+  - family-names: Sastry
+    given-names: Srikumar
+  - family-names: Xing
+    given-names: Eric
+  - family-names: Jarosz
+    given-names: Phoenix
+  - family-names: Sandvig
+    given-names: Rowan
+  - family-names: Jacobs
+    given-names: Nathan
+license: Apache-2.0
+repository-code: "https://github.com/dcher95/phenomap"
+preferred-citation:
+  type: conference-paper
+  title: "PhenoMap: Phenological Neural Fields for Ecological Mapping"
+  authors:
+    - family-names: Cher
+      given-names: Dan
+    - family-names: Wei
+      given-names: Brian
+    - family-names: Sastry
+      given-names: Srikumar
+    - family-names: Xing
+      given-names: Eric
+    - family-names: Jarosz
+      given-names: Phoenix
+    - family-names: Sandvig
+      given-names: Rowan
+    - family-names: Jacobs
+      given-names: Nathan
+  conference:
+    name: "International Conference on Learning Representations (ICLR)"
+  year: 2027

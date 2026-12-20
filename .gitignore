@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.ipynb_checkpoints/
+.ruff_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Never commit weights or run outputs (weights live on Hugging Face)
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+outputs/
+checkpoints/
+wandb/
+
+# Data written by data/ and eval/ (run from the repo root)
+datasets/
+features/
+photos/
+prism/
+work/

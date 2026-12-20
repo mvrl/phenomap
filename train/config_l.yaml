@@ -1,0 +1,19 @@
+# PhenoMap-L
+model:                       # phenomap.PhenoMap shapes, saved as the model's config.json
+  species_dim: 576
+  phenology_dim: 192
+  trunk_dim: 512
+  species_head_dim: 768
+  phenology_head_dim: 256
+  phenology_head_layers: 4
+  field_dim: 512
+  field_layers: 4
+decoder_dim: 768             # reconstruction decoder, training only
+epochs: 732                  # 41 batches each: 30,012 steps
+align_start: 74              # reconstruction-only epochs
+align_warmup: 8              # epochs for the alignment weight to ramp to 4
+species_dropout: [0.1, 0.3]  # null-species probability, ramped from align_start to the last epoch
+lr: 5.0e-4
+batch_size: 8192
+seed: 42
+checkpoint_every: 46         # the released weights are checkpoints/epoch=689.ckpt
