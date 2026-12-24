@@ -14,7 +14,7 @@ class Embedding(NamedTuple):
 
 class PhenoMap(nn.Module, PyTorchModelHubMixin):
     """Species and phenology embeddings from a photograph (image path) or from species, climate and
-    satellite data (field path), in shared spaces. __init__ kwargs are the saved config; S / M / L
+    satellite data (field path), in shared spaces. __init__ kwargs are the saved config; S and L
     differ only in these shapes. BioCLIP 2 is not part of the weights and loads on first use."""
 
     def __init__(

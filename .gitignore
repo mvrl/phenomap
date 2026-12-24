@@ -23,7 +23,7 @@ outputs/
 checkpoints/
 wandb/
 
-# Data written by data/ and eval/ (run from the repo root)
+# Data written by data/ and benchmarks/ (run from the repo root)
 datasets/
 features/
 photos/

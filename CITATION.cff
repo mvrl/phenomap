@@ -16,8 +16,8 @@ authors:
     given-names: Rowan
   - family-names: Jacobs
     given-names: Nathan
-license: Apache-2.0
-repository-code: "https://github.com/dcher95/phenomap"
+license: MIT
+repository-code: "https://github.com/mvrl/phenomap"
 preferred-citation:
   type: conference-paper
   title: "PhenoMap: Phenological Neural Fields for Ecological Mapping"

@@ -8,7 +8,7 @@ from phenomap import PhenoMap
 
 
 def species_embeddings(names, cache):
-    """[len(names), 768] BioCLIP 2 text embeddings of the binomials, computed once and saved to `cache`."""
+    """[len(names), 768] BioCLIP 2 text embeddings, computed once and saved to `cache`."""
     cache = Path(cache)
     if not cache.exists():
         model = PhenoMap().to('cuda' if torch.cuda.is_available() else 'cpu')
@@ -21,9 +21,7 @@ def species_embeddings(names, cache):
 
 
 class Pheno3M(Dataset):
-    """Pheno3M training rows. An item is a whole batch: indexing with a list of rows returns
-    bioclip [B, 768] raw BioCLIP 2 image features, species [B, 768] species text embeddings,
-    climate [B, 365, 7] raw daily PRISM, alphaearth [B, 64] and phase [B] (0-3)."""
+    """Pheno3M training rows. An item is a whole batch: indexing with a list of rows returns bioclip [B, 768] raw BioCLIP 2 image features, species [B, 768] species text embeddings, climate [B, 365, 7] raw daily PRISM, alphaearth [B, 64] and phase [B] (0-3)."""
 
     def __init__(self, features, observations, species_cache):
         table = pq.read_table(observations, columns=['species', 'label'])
@@ -52,12 +50,7 @@ class Pheno3M(Dataset):
 
 
 class SpeciesPhaseSampler(Sampler):
-    """Yields the batches (lists of rows) of one round, which Lightning runs as one epoch.
-
-    A round visits every species in random order. Each species gives up to `cap` random rows from every
-    phase it has, cap = min(its median per-phase count, per_species // its number of phases); its rows are
-    shuffled together and appended. The stream is cut into full batches.
-    """
+    """Species-balanced batches: each epoch takes up to `cap` rows from every phase of every species."""
 
     def __init__(self, species, phase, batch_size, seed, per_species=128):
         groups = defaultdict(lambda: defaultdict(list))

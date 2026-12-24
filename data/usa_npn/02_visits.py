@@ -15,7 +15,7 @@ N_CLASSES = 13
 LABELS = [f'label_{c}' for c in range(1, N_CLASSES + 1)]
 CONUS_LAT, CONUS_LON = (24.5, 49.5), (-125.0, -66.0)  # PRISM coverage
 COLUMNS = ['observation_id', 'site_id', 'latitude', 'longitude', 'species_id', 'kingdom', 'individual_id',
-           'phenophase_id', 'observation_date', 'phenophase_status', 'observed_status_conflict_flag']
+           'phenophase_id', 'observation_date', 'phenophase_status', 'observed_status_conflict_flag', 'partner_group']
 
 
 def log(stage, df):
@@ -83,8 +83,10 @@ def main():
     # missing if none was observed.
     labels = (df.groupby(['individual_id', 'observation_date', 'pheno_class_id'])['phenophase_status'].max()
               .unstack().reindex(columns=range(1, N_CLASSES + 1)).set_axis(LABELS, axis=1).astype('Int8'))
+    # partner_group is the observer group (e.g. NEON field technicians); -9999 (no group) becomes missing.
+    df = df.assign(partner_group=df['partner_group'].where(df['partner_group'].astype(str) != '-9999'))
     meta = (df.sort_values('observation_id').groupby(['individual_id', 'observation_date'])
-            [['site_id', 'species_id', 'latitude', 'longitude']].first())
+            [['site_id', 'species_id', 'latitude', 'longitude', 'partner_group']].first())
     visits = meta.join(labels).reset_index()
 
     species = pd.DataFrame(json.loads((raw_dir / 'species.json').read_text()))
@@ -98,7 +100,7 @@ def main():
     visits = visits.assign(idx=np.arange(len(visits), dtype=np.int32), species=visits['species_id'].map(name),
                            observation_date=visits['observation_date'].dt.date, applicable=list(applicable[ids]))
     visits = visits[['idx', 'individual_id', 'site_id', 'species_id', 'species', 'latitude', 'longitude',
-                     'observation_date'] + LABELS + ['applicable']]
+                     'observation_date', 'partner_group'] + LABELS + ['applicable']]
     out = Path(args.out_dir) / 'visits'
     out.mkdir(parents=True, exist_ok=True)
     visits.to_parquet(out / 'visits.parquet', index=False)

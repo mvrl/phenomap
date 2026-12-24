@@ -4,7 +4,6 @@ import torch.nn.functional as F
 
 
 def reconstruction_loss(reconstruction, target):
-    """Squared error between the L2-normalized reconstruction and the unit BioCLIP 2 feature, summed over dims."""
     return (F.normalize(reconstruction, dim=-1) - target).pow(2).sum(dim=-1).mean()
 
 
@@ -16,12 +15,7 @@ def species_loss(image, field, temperature=0.07):
 
 
 def phenology_loss(image, field, phase, temperature=0.1, adjacent_weight=0.8):
-    """Cyclic phenophase contrastive loss (paper Eq. 4), divided by log 2B.
-
-    Anchors are the 2B image and field embeddings. Each anchor's positive is its cross-modal pair; other
-    rows of the same phase are masked out; rows one phase away on the cycle vegetative -> budding ->
-    flowering -> fruiting are negatives with weight `adjacent_weight`, the opposite phase with weight 1.
-    """
+    """Contrastive loss whose positive is the cross-modal pair; same-phase rows are masked and adjacent phases are down-weighted negatives."""
     z = F.normalize(torch.cat([image, field]), dim=-1)
     logits = z @ z.T / temperature
     phase = phase.repeat(2)

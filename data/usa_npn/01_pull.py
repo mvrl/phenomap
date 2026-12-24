@@ -28,7 +28,8 @@ def pull(start, end, raw_dir, session):
             continue
         first, last = max(month.start_time, start), min(month.end_time.normalize(), end)
         params = {'request_src': REQUEST_SRC, 'start_date': f'{first:%Y-%m-%d}', 'end_date': f'{last:%Y-%m-%d}',
-                  'climate_data': 0, 'additional_field[1]': 'Observed_Status_Conflict_Flag'}
+                  'climate_data': 0, 'additional_field[1]': 'Observed_Status_Conflict_Flag',
+                  'additional_field[2]': 'Partner_Group'}
         r = session.post(f'{API}/observations/getObservations.json', data=params, timeout=3600)
         r.raise_for_status()
         tmp = path.with_suffix('.tmp')

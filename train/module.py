@@ -27,13 +27,7 @@ class Decoder(nn.Module):
 
 
 class PhenoMapTraining(L.LightningModule):
-    """PhenoMap plus its training-only parts: the reconstruction decoder and a learned null species embedding.
-
-    loss = reconstruction + w * (species + phenology). w is 0 for the first `align_start` epochs, then ramps
-    linearly to 4 over `align_warmup` epochs. Species dropout replaces the species condition of the field
-    encoder's AdaLN blocks with the null embedding, with a probability ramped linearly from
-    species_dropout[0] at `align_start` to species_dropout[1] at the last epoch.
-    """
+    """PhenoMap plus its training-only parts: the reconstruction decoder and a learned null species embedding."""
 
     def __init__(self, model, decoder_dim, epochs, align_start, align_warmup, species_dropout=(0.0, 0.0), lr=5e-4):
         super().__init__()

@@ -6,18 +6,21 @@ import torch.nn.functional as F
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 PHASES = ["vegetative", "budding", "flowering", "fruiting"]  # order of the Pheno3M `label` / `multi_label`
+PHENO3M_SPLITS = ["test_random", "test_spatial"]
 
 
-def read_observations(datasets, split, columns):
-    """One split of Pheno3M (https://huggingface.co/datasets/dcher95/Pheno3M), one row per photo."""
+def read_observations(datasets, split, columns=None):
+    """One split of Pheno3M (https://huggingface.co/datasets/MVRL/Pheno3M), one row per observation."""
     return pd.read_parquet(Path(datasets) / "Pheno3M" / "observations" / f"{split}.parquet", columns=columns)
 
 
-def read_embeddings(embeddings, name):
-    """<embeddings>/<name>.npz written by embed.py (PhenoMap) or baselines.py, as float32.
+def read_visits(datasets, columns=None):
+    """Pheno3M-USA-NPN (https://huggingface.co/datasets/MVRL/Pheno3M-USA-NPN), one row per plant visit."""
+    return pd.read_parquet(Path(datasets) / "Pheno3M-USA-NPN" / "visits" / "visits.parquet", columns=columns)
 
-    PhenoMap files hold {image,field}_{species,phenology}; baseline files hold one vector per side,
-    `image` (photo) and `field` (species-name text)."""
+
+def read_embeddings(embeddings, name):
+    """<embeddings>/<name>.npz, row-aligned to the table it embeds, as float32."""
     with np.load(Path(embeddings) / f"{name}.npz") as f:
         return {k: f[k].astype(np.float32) for k in f.files}
 

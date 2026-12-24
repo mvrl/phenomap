@@ -24,9 +24,7 @@ def random_split(individual_ids):
 
 
 def spatial_split(lat, lon):
-    """k-means regions over site locations. Region centres are binned into a 3 x 3 grid of latitude and longitude
-    terciles; within each cell, regions in random order go to test until 15% of the cell's visits, then to val
-    until 10%, so every part of the country is in each split."""
+    """Holds out k-means site regions, stratified over a 3 x 3 latitude-longitude grid."""
     sites, inverse = np.unique(np.column_stack([lat, lon]), axis=0, return_inverse=True)
     km = KMeans(n_clusters=N_CLUSTERS, random_state=SEED, n_init=10).fit(sites)
     cluster = km.labels_[inverse.ravel()]
