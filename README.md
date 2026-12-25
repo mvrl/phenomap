@@ -9,7 +9,7 @@
 
 <img src="images/teaser.png" width="85%">
 
-**Dan Cher<sup>\*</sup>, Brian Wei<sup>\*</sup>, Srikumar Sastry, Eric Xing, Phoenix Jarosz, Rowan Sandvig, Nathan Jacobs**
+**Daniel Cher<sup>\*</sup>, Brian Wei<sup>\*</sup>, Srikumar Sastry, Eric Xing, Phoenix Jarosz, Rowan Sandvig, Nathan Jacobs**
 
 Washington University in St. Louis
 
