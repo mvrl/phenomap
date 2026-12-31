@@ -151,7 +151,7 @@ If you find PhenoMap useful, please cite:
 ```bibtex
 @inproceedings{cher2027phenomap,
   title     = {PhenoMap: Phenological Neural Fields for Ecological Mapping},
-  author    = {Cher, Dan and Wei, Brian and Sastry, Srikumar and Xing, Eric and Jarosz, Phoenix and Sandvig, Rowan and Jacobs, Nathan},
+  author    = {Cher, Daniel and Wei, Brian and Sastry, Srikumar and Xing, Eric and Jarosz, Phoenix and Sandvig, Rowan and Jacobs, Nathan},
   booktitle = {International Conference on Learning Representations},
   year      = {2027}
 }

@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "PhenoMap: Phenological Neural Fields for Ecological Mapping"
 authors:
   - family-names: Cher
-    given-names: Dan
+    given-names: Daniel
   - family-names: Wei
     given-names: Brian
   - family-names: Sastry
@@ -23,7 +23,7 @@ preferred-citation:
   title: "PhenoMap: Phenological Neural Fields for Ecological Mapping"
   authors:
     - family-names: Cher
-      given-names: Dan
+      given-names: Daniel
     - family-names: Wei
       given-names: Brian
     - family-names: Sastry
